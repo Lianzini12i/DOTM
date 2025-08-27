@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: grid;
+            place-items: center;
+        }
+        button{
+            background-color: green;
+            color: white;
+            border-radius: 5px;
+            height: 30px;
+        }
+        .green{
+            color: rgb(65, 230, 50);
+        }
+        .red{
+            color: orangered;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h2>Enter Month</h2>
+        <input type="text" id="monthInp"><br><br>
+        <button onclick="checkDay()">Check Days</button>
+        <div id="output"></div>
+    </div>
+</body>
+</html>
+<script>
+    let output = document.getElementById('output')
+    let thirtyDays = ["SEPTEMBER", "APRIL", "JUNE", "NOVEMBER"]
+    let thirtyone = ["JANUARY", "MARCH", "MAY", "JULY", "AUGUST", "OCTOBER", "DECEMBER"]
+    
+    function checkDay() {
+        let monthInp = document.getElementById('monthInp').value.trim().toUpperCase()
+
+        if (monthInp==="february") {
+            alert('February has 28 days!');
+            output.innerHTML = `<h3 classs="green">FEBRUARY has 28 days but 29 on a leap year.</h3>`;
+        } else if(thirtyDays.includes(monthInp)){
+            alert(`${monthInp} has 30 days`);
+            output.innerHTML = `<h3 classs="green">${monthInp} has 30 days.</h3>`;
+        } else if(thirtyone.includes(monthInp)){
+            alert(`${monthInp} has 31 days`);
+            output.innerHTML = `<h3 class="green">${monthInp} has 31 days.</h3>`;
+
+        } else{
+            alert('This is an invalid month.')      
+            output.innerHTML = `<h3 class="red">This is an Invalid Month</h3>`
+        }
+
+
+    }
+</script>
